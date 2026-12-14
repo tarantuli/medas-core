@@ -7,8 +7,6 @@ Config values are organised as nested keys that map to dot-separated config path
 ## Example
 
 ```yaml
-env: $env(ENV)
-
 storage:
   pdo:
     dsn: $env(DB_PDO_DSN)

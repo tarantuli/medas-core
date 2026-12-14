@@ -18,7 +18,6 @@ The variables required depend on which packages are installed. The following are
 
 | Variable | Description |
 |---|---|
-| `ENV` | Environment name, e.g. `dev` or `prod` |
 | `DB_PDO_DSN` | PDO connection string, e.g. `mysql:dbname=myapp;host=127.0.0.1` |
 | `DB_PDO_USERNAME` | Database username |
 | `DB_PDO_PASSWORD` | Database password |
@@ -28,6 +27,10 @@ The variables required depend on which packages are installed. The following are
 | `EMAIL_PASSWORD` | SMTP password |
 
 Refer to `.env.example` for the full list of variables required by your application.
+
+## `MEDAS_ENV`: development, test or production
+
+`MEDAS_ENV` is not read from `.env`: it's a variable of the process (the web server and the command line), read with `getenv()` before `.env` is loaded, by `Environment::fromMedasEnv()` in `bootstrap.php`. `dev` is a developer's machine, `test` a test run (the test bootstrap sets it itself, so a test run never depends on the shell that starts it), and any other value, or none, is production. See [Bootstrapping](../usage/bootstrapping.md).
 
 ## How variables are read
 

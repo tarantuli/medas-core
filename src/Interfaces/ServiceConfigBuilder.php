@@ -12,6 +12,8 @@ declare(strict_types=1);
 
 namespace Medas\Core\Interfaces;
 
+use Medas\Core\Environment;
+
 /**
  * Collects the service configuration while it's built: the packages and their services, type bindings, manual
  * bindings, parameter resolvers, argument processors and exception handlers.
@@ -29,8 +31,14 @@ namespace Medas\Core\Interfaces;
 interface ServiceConfigBuilder
 {
     /**
-     * Whether the application runs in development mode, for packages that bind development-only behaviour while they
-     * initialise.
+     * The environment the application runs in, for packages that bind behaviour meant for one environment only, such
+     * as a developer's machine (`Environment::Development`).
+     */
+    public Environment $environment { get; }
+
+    /**
+     * Whether the strictness and tooling for code that changes apply (development and tests), for packages that bind
+     * them while they initialise. Short for `$environment->isDev()`.
      */
     public bool $isDev { get; }
 
