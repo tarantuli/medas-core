@@ -55,53 +55,60 @@ class StringTest extends BaseTestClass
         self::assertEquals('bbccc', (string) $string);
     }
 
+    private function getCaseInsensitiveString(): CaseSensitiveString
+    {
+        return new CaseInsensitiveString(self::TEST_STRING);
+    }
+
     public function testChopFromStartWithEmptyString(): void
     {
         $this->expectException(ChopStringCannotBeEmpty::class);
-
         $this->getCaseSensitiveString()->chopFromStart('');
     }
 
     public function testChopFromEndWithEmptyString(): void
     {
         $this->expectException(ChopStringCannotBeEmpty::class);
-
         $this->getCaseSensitiveString()->chopFromEnd('');
     }
 
     public function testTruncateToByteLength(): void
     {
         self::assertSame('a…', (string) $this->getCaseSensitiveString()->truncateToByteLength(4));
-        self::assertSame(self::TEST_STRING, (string) $this->getCaseSensitiveString()->truncateToByteLength(9));
+
+        self::assertSame(
+            self::TEST_STRING,
+            (string) $this->getCaseSensitiveString()->truncateToByteLength(9)
+        );
     }
 
     public function testTruncateToByteLengthTooShort(): void
     {
         $this->expectException(TruncationLengthTooShort::class);
-
         $this->getCaseSensitiveString()->truncateToByteLength(3);
     }
 
     public function testTruncateToCharLength(): void
     {
-        self::assertSame('aaa…', (string) $this->getCaseSensitiveString()->truncateToCharLength(4));
-        self::assertSame(self::TEST_STRING, (string) $this->getCaseSensitiveString()->truncateToCharLength(9));
+        self::assertSame(
+            'aaa…',
+            (string) $this->getCaseSensitiveString()->truncateToCharLength(4)
+        );
+
+        self::assertSame(
+            self::TEST_STRING,
+            (string) $this->getCaseSensitiveString()->truncateToCharLength(9)
+        );
     }
 
     public function testTruncateToCharLengthTooShort(): void
     {
         $this->expectException(TruncationLengthTooShort::class);
-
         $this->getCaseSensitiveString()->truncateToCharLength(3);
     }
 
     private function getCaseSensitiveString(): CaseSensitiveString
     {
         return new CaseSensitiveString(self::TEST_STRING);
-    }
-
-    private function getCaseInsensitiveString(): CaseSensitiveString
-    {
-        return new CaseInsensitiveString(self::TEST_STRING);
     }
 }

@@ -25,15 +25,6 @@ namespace Medas\Core;
  */
 enum Environment: string
 {
-    /** Any value of `MEDAS_ENV` other than `dev` or `test`, and no value at all. */
-    case Production = 'production';
-
-    /** `MEDAS_ENV=dev`: a developer's machine. */
-    case Development = 'dev';
-
-    /** `MEDAS_ENV=test`: a test run, which its test bootstrap states itself. */
-    case Test = 'test';
-
     /**
      * Reads `MEDAS_ENV` from the process environment, with `getenv()`, so it's known before `.env` is loaded. An unknown
      * or missing value is `Production`, so a server that forgets to set it stays on the safe side.
@@ -43,6 +34,15 @@ enum Environment: string
         // getenv() returns false for a missing variable, which casts to '' and so to Production
         return self::tryFrom((string) getenv('MEDAS_ENV')) ?? self::Production;
     }
+
+    /** Any value of `MEDAS_ENV` other than `dev` or `test`, and no value at all. */
+    case Production = 'production';
+
+    /** `MEDAS_ENV=dev`: a developer's machine. */
+    case Development = 'dev';
+
+    /** `MEDAS_ENV=test`: a test run, which its test bootstrap states itself. */
+    case Test = 'test';
 
     /**
      * Whether the strictness and tooling for code that changes apply: in development and in tests.

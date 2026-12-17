@@ -27,7 +27,9 @@ class GenericCollectionTest extends TestCase
         $b = new \stdClass();
         $c = new \stdClass();
         $collection = new GenericCollection();
+
         $collection->setData([$a, $b]);
+
         $collection[] = $c;
 
         self::assertEquals([2 => $c], iterator_to_array($collection->getAdditions()));
@@ -41,6 +43,7 @@ class GenericCollectionTest extends TestCase
         $b = new \stdClass();
         $c = new \stdClass();
         $collection = new GenericCollection();
+
         $collection->setData([$a, $b, $c]);
 
         unset($collection[1]);
@@ -56,7 +59,9 @@ class GenericCollectionTest extends TestCase
         $b = new \stdClass();
         $c = new \stdClass();
         $collection = new GenericCollection();
+
         $collection->setData([$a, $b, $c]);
+
         $collection[0] = $b;
         $collection[1] = $c;
         $collection[2] = $a;
@@ -72,7 +77,9 @@ class GenericCollectionTest extends TestCase
         $b = new \stdClass();
         $c = new \stdClass();
         $collection = new GenericCollection();
+
         $collection->setData([$a, $b, $c]);
+
         $collection[1] = $c;
         $collection[2] = $b;
 

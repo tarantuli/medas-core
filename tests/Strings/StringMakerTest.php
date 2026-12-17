@@ -18,6 +18,24 @@ use PHPUnit\Framework\Attributes\DataProvider;
 
 class StringMakerTest extends BaseTestClass
 {
+    public static function patterns(): array
+    {
+        return [
+            '%s quotes whitespace' => ['with "no path"', 'with %s', ['no path']],
+            '%l does not' => ['with no path', 'with %l', ['no path']],
+            'an empty %l' => ['[]', '[%l]', ['']],
+            'mixed' => ['"a b" c d "e f"', '%s %l %s', ['a b', 'c d', 'e f']],
+            'numbered' => ['c d "a b"', '%2$l %1$s', ['a b', 'c d']],
+            'padded' => ['[a b  ]', '[%-5l]', ['a b']],
+            'escaped percent sign' => ['100%l a b', '100%%l %l', ['a b']],
+            'placeholder in a value' => ['%s %l', '%l', ['%s %l']],
+            'named values' => ['"a b" c d', '%s %l', ['x' => 'a b', 'y' => 'c d']],
+            'strings in an array keep their quotes' => ['["a b", c]', '%l', [['a b', 'c']]],
+            'other types' => ['null 5', '%l %l', [null, 5]],
+            'invalid UTF-8' => ['0xff', '%l', ["\xff"]],
+        ];
+    }
+
     public function testArray(): void
     {
         $string = StringMaker::instance()->fromVariable(['a', 'b']);
@@ -67,23 +85,5 @@ class StringMakerTest extends BaseTestClass
     public function testFromPattern(string $expected, string $pattern, array $arguments): void
     {
         self::assertSame($expected, StringMaker::instance()->fromPattern($pattern, $arguments));
-    }
-
-    public static function patterns(): array
-    {
-        return [
-            '%s quotes whitespace' => ['with "no path"', 'with %s', ['no path']],
-            '%l does not' => ['with no path', 'with %l', ['no path']],
-            'an empty %l' => ['[]', '[%l]', ['']],
-            'mixed' => ['"a b" c d "e f"', '%s %l %s', ['a b', 'c d', 'e f']],
-            'numbered' => ['c d "a b"', '%2$l %1$s', ['a b', 'c d']],
-            'padded' => ['[a b  ]', '[%-5l]', ['a b']],
-            'escaped percent sign' => ['100%l a b', '100%%l %l', ['a b']],
-            'placeholder in a value' => ['%s %l', '%l', ['%s %l']],
-            'named values' => ['"a b" c d', '%s %l', ['x' => 'a b', 'y' => 'c d']],
-            'strings in an array keep their quotes' => ['["a b", c]', '%l', [['a b', 'c']]],
-            'other types' => ['null 5', '%l %l', [null, 5]],
-            'invalid UTF-8' => ['0xff', '%l', ["\xff"]],
-        ];
     }
 }

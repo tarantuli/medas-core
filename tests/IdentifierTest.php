@@ -117,7 +117,11 @@ class IdentifierTest extends BaseTestClass
 
     public function testAcronymSplitPerLetter(): void
     {
-        self::assertEquals('parse-h-t-t-p-request', new Identifier('parseHTTPRequest')->toKebabCase());
+        self::assertEquals(
+            'parse-h-t-t-p-request',
+            new Identifier('parseHTTPRequest')->toKebabCase()
+        );
+
         self::assertEquals('parse-http-request', new Identifier('parseHttpRequest')->toKebabCase());
     }
 

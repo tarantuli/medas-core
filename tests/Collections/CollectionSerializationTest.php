@@ -26,9 +26,10 @@ class CollectionSerializationTest extends TestCase
         $stored = new \stdClass();
         $added = new \stdClass();
         $collection = new GenericCollection();
-        $collection->setData([$stored]);
-        $collection[] = $added;
 
+        $collection->setData([$stored]);
+
+        $collection[] = $added;
         $copy = unserialize(serialize($collection));
 
         self::assertTrue($copy->hasChanged());
@@ -39,6 +40,7 @@ class CollectionSerializationTest extends TestCase
     public function testACopyOfAnUnchangedCollectionIsUnchanged(): void
     {
         $collection = new GenericCollection();
+
         $collection->setData([new \stdClass()]);
 
         self::assertFalse(unserialize(serialize($collection))->hasChanged());
@@ -47,6 +49,7 @@ class CollectionSerializationTest extends TestCase
     public function testAnUnloadedLazyCollectionCannotBeSerialized(): void
     {
         $collection = new LazyGenericCollection();
+
         $collection->setLoader(fn() => [new \stdClass()]);
 
         $this->expectException(CannotSerializeUnloadedLazyCollection::class);
@@ -57,6 +60,7 @@ class CollectionSerializationTest extends TestCase
     public function testALoadedLazyCollectionCanBeSerialized(): void
     {
         $collection = new LazyGenericCollection();
+
         $collection->setLoader(fn() => [new \stdClass()]);
 
         self::assertCount(1, $collection);

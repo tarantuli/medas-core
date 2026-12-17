@@ -298,6 +298,7 @@ class StringMaker
 
         foreach ($arguments as &$argument) {
             $isUnquoted = is_string($argument) && isset($unquotedPositions[$position]);
+
             ++$position;
 
             try {
@@ -343,9 +344,7 @@ class StringMaker
                 $unquotedPositions[$position] = true;
 
                 return substr($match[0], 0, -1) . 's';
-            },
-            $pattern
-        );
+            }, $pattern);
 
         return [$pattern, $unquotedPositions];
     }
