@@ -193,7 +193,8 @@ system, but available directly:
 ```php
 StringMaker::instance()->fromVariable(['a', 'b']);      // '["a", "b"]'
 StringMaker::instance()->fromVariable(new MyObject());  // 'MyClass[42](id: 1, name: "foo")'
-StringMaker::instance()->fromPattern('Hello %s', ['World']); // 'Hello "World"'
+StringMaker::instance()->fromPattern('Hello %s', ['big world']); // 'Hello "big world"', with quotes only where needed
+StringMaker::instance()->fromPattern('Hello %l', ['big world']); // 'Hello big world', never with quotes
 ```
 
 ---

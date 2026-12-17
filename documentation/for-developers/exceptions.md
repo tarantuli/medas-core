@@ -44,6 +44,8 @@ class FileNotFound extends BaseException
 
 The pattern uses `vsprintf` placeholders (`%s`, `%d`, etc.). Arguments are converted to readable strings automatically by `StringMaker`, so objects, arrays, and other types can be passed directly.
 
+A string that is empty or contains whitespace is put in quotes. Use `%l` instead of `%s` to leave those out, for text of your own such as `no path`. Keep `%s` for values from outside, where the quotes show an empty value or stray spaces.
+
 ## Wrapping a previous exception
 
 Override `previous()` to attach a cause:

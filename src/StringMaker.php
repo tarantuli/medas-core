@@ -275,6 +275,10 @@ class StringMaker
      * with quotes only where needed and only valid UTF-8, and cut to `$maxStringLength` characters, 1000 by default.
      * A value that can't be written becomes `�`.
      *
+     * `%l` works like `%s`, but never puts quotes around a string, for text of our own such as `no path`. Keep `%s` for
+     * values from outside, where the quotes show an empty value or stray spaces. A value used by both `%1$s` and
+     * `%1$l` gets no quotes in either place. PHP's own `l` modifier, as in `%ld`, can't be used.
+     *
      * @throws \ValueError When `$pattern` isn't a valid format, or has more placeholders than there are values.
      */
     public function fromPattern(
@@ -289,10 +293,19 @@ class StringMaker
         }
 
         $settings = new StringMaker\Settings(true, true);
+        [$pattern, $unquotedPositions] = $this->extractUnquoted($pattern);
+        $position = 0;
 
         foreach ($arguments as &$argument) {
+            $isUnquoted = is_string($argument) && isset($unquotedPositions[$position]);
+            ++$position;
+
             try {
-                $argument = (string) new CaseSensitiveString($this->fromVariable($argument, $settings, $depth + 1))
+                $string = $isUnquoted
+                    ? $this->forceUtf8($argument, $depth + 1)
+                    : $this->fromVariable($argument, $settings, $depth + 1);
+
+                $argument = (string) new CaseSensitiveString($string)
                     ->truncateToCharLength($maxStringLength ?? self::MAX_STRING_LENGTH);
             }
             catch (\Exception) {
@@ -301,5 +314,39 @@ class StringMaker
         }
 
         return vsprintf($pattern, $arguments);
+    }
+
+    /**
+     * Replaces each `%l` by the `%s` that `vsprintf()` knows.
+     *
+     * @return array{string, array<int, true>} The new pattern, and the positions of the values `%l` refers to as keys.
+     */
+    private function extractUnquoted(string $pattern): array
+    {
+        $nextPosition = 0;
+        $unquotedPositions = [];
+
+        // Matches every placeholder, not only %l, because each one without a number takes the next value
+        $pattern = preg_replace_callback(
+            "/%(?:%|(?:(\d+)\\$)?(?:[-+ 0]|'.)*\d*(?:\.\d+)?([a-zA-Z]))/s",
+            function (array $match) use (&$nextPosition, &$unquotedPositions): string {
+                if ($match[0] === '%%') {
+                    return $match[0];
+                }
+
+                $position = $match[1] !== '' ? (int) $match[1] - 1 : $nextPosition++;
+
+                if ($match[2] !== 'l') {
+                    return $match[0];
+                }
+
+                $unquotedPositions[$position] = true;
+
+                return substr($match[0], 0, -1) . 's';
+            },
+            $pattern
+        );
+
+        return [$pattern, $unquotedPositions];
     }
 }

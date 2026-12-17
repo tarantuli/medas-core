@@ -15,8 +15,8 @@ namespace Medas\Core\Exceptions;
 use Medas\Core\{Identifier, Interfaces\DeclaresMaxStringLength, StringMaker};
 
 /**
- * The base class of medas's exceptions. A subclass returns its message from `pattern()`, with a `%s` for each value,
- * and passes the values to this constructor.
+ * The base class of medas's exceptions. A subclass returns its message from `pattern()`, with a `%s` for each value
+ * (or `%l`, which never adds quotes), and passes the values to this constructor.
  *
  * Each value is turned into a string with `StringMaker::fromPattern()`, cut off at 1000 characters, or at
  * `maxStringLength()` when the exception implements @class(Medas\Core\Interfaces\DeclaresMaxStringLength). The code
